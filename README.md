@@ -1,40 +1,43 @@
-# widget
+# Markdown Notes for FigJam
 
-> A demonstration of how the [Create Figma Plugin](https://yuanqing.github.io/create-figma-plugin/) toolkit can be used to build a [FigJam Widget](https://figma.com/blog/bringing-the-power-of-our-open-platform-to-figjam/)
+A FigJam widget for taking styled notes in Markdown without leaving your board. Every note is visible to everyone who can open the file. Used by 84k+ people.
 
-## Initial set up
+[Get it on Figma Community](https://www.figma.com/community/widget/1028465458230585901)
 
-First:
+![Markdown Notes in FigJam](.github/cover.png)
 
+## Features
+
+- **Write in Markdown.** Headings, lists, bold, italics and links, in a rich editor built on [Tiptap](https://tiptap.dev).
+- **Shared by default.** Notes live in the widget, so everyone in the file sees the same list.
+- **Author and date on every note.** Each note shows who wrote it and when.
+- **Search.** Fuzzy search across all notes from the widget.
+- **Sticks to sections.** The widget is stickable, so it moves with what it's placed on.
+
+## How to use
+
+1. In FigJam, add **Markdown Notes** from the widgets menu.
+2. Click **+** to write a note. It saves as you type.
+3. Use the search box to find a note, and expand the list to see them all.
+
+## Development
+
+The widget is built with [Create Figma Plugin](https://yuanqing.github.io/create-figma-plugin/), Preact and Tiptap.
+
+```sh
+npm install
+npm run watch   # rebuilds on change
+npm run build   # production build
 ```
-$ git clone https://github.com/yuanqing/widget
-$ cd widget
-$ npm install
-```
 
-Suppose that `plugin-typings` is the folder containing the new `index.d.ts` typings file that’s provided in the FigJam Widgets Beta. Copy that folder into `widget/node_modules/@figma`:
+The build generates `manifest.json` and a `build/` folder. To run it locally, open the Figma desktop app and choose **Widgets → Development → Import widget from manifest…**, then pick the generated `manifest.json`.
 
-```
-$ cd ..
-$ ls
-widget  plugin-typings
-$ rm -rf widget/node_modules/@figma/plugin-typings
-$ cp -R plugin-typings widget/node_modules/@figma/plugin-typings
-```
+| Path | What it is |
+| --- | --- |
+| `src/main.tsx` | The widget on the board: note list, search, new-note button |
+| `src/ui.tsx` | The note editor window |
+| `src/Tiptap.tsx` | The Markdown editor |
 
-## Build the widget
+---
 
-We’re now ready to run the `watch` script:
-
-```
-$ cd widget
-$ npm run watch
-```
-
-## Implementation details
-
-- The `/** @jsx figma.widget.h */` [JSX pragma](https://typescriptlang.org/tsconfig#jsxFactory) is added to the top of the [`src/main.tsx`](/src/main.tsx) file.
-  - This is necessary to allow esbuild (which powers the `build-figma-plugin` CLI) to correctly transpile the JSX used for defining the Widget into corresponding JavaScript function calls.
-
-- A [`build-figma-plugin.manifest.js`](/build-figma-plugin.manifest.js) file is used to add a `"containsWidget"` key to the generated `manifest.json` file.
-  - The `build-figma-plugin.manifest.js` file is an escape hatch for modifying the `manifest.json` just before it gets output by the `build-figma-plugin` CLI. This should no longer be necessary when `"containsWidget"` is added as an official [configuration option](https://yuanqing.github.io/create-figma-plugin/#configuration-options) when the FigJam Widgets API is stable.
+Made by [Tekeste](https://tekeste.dev) · [More plugins on Figma Community](https://www.figma.com/@tkmadeit)
